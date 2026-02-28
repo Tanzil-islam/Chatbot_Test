@@ -1,24 +1,3 @@
-"""
-db.py — PostgreSQL chat log for Innovative Skills BD Chatbot
--------------------------------------------------------------
-OPTIMISED VERSION:
-  • Uses psycopg2 connection pool (ThreadedConnectionPool)
-  • DB writes happen in a background thread — zero UI blocking
-  • One connection, one transaction per Q&A pair (was 2 round-trips)
-  • Graceful no-op when DB is unavailable
-
-DATABASE SCHEMA
-───────────────
-  chat_sessions          (one row per browser tab / UUID)
-  chat_exchanges         (one row = one complete Q&A turn)
-
-ENVIRONMENT VARIABLES (set as HF Secrets)
-──────────────────────────────────────────
-  POSTGRES_URL   full DSN  e.g. postgresql://user:pass@host:5432/dbname
-  — OR individual vars —
-  PGHOST / PGPORT / PGUSER / PGPASSWORD / PGDATABASE
-"""
-
 import os
 import threading
 import psycopg2
